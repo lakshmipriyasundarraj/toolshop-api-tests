@@ -7,288 +7,418 @@
   },
   "item": [
     {
-      "name": "Get All Products",
-      "event": [
+      "name": "Products",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "// pm.test(\"Status is 200\", function () {\n//     pm.response.to.have.status(200);\n// });\n\n// pm.test(\"Response time is under 2000 ms\", function () {\n//     pm.expect(pm.response.responseTime).to.be.below(2000);\n// }); \n\n// pm.test(\"Total products is 50\", function () {\n//     const body = pm.response.json();\n//     pm.expect(body.total).to.eql(50);\n// });\n\n// pm.test(\"first product name is combination of pillers\", function(){\n// const body = pm.response.json();\n//     pm.expect(body.data[0].name).to.eql(\"Combination Pliers\");\n// });\n\n// pm.test(\"Cuurent page is page1\", function(){\n// const body = pm.response.json();\n// pm.expect(body.current_page).to.equal(1);\n// });\n\n// pm.test(\"products per page\", function(){\n// const body = pm.response.json();\n// pm.expect(body.per_page).to.equal(9);\n// });\n\n// pm.test(\"last page is 6\" ,function(){\n// const body = pm.response.json();\n// pm.expect(body.last_page).to.equal(6);\n// });\n\n// pm.test(\"second product name is Pliers\", function(){\n// const body =pm.response.json();\n//     pm.expect(body.data[1].name).to.eql(\"Pliers\");\n// });\n\n// pm.test(\"3rd product brand name isMightyCraft Hardware\", function(){\n// const body = pm.response.json();\n//     pm.expect(body.data[2].brand.name).to.eql(\"MightyCraft Hardware\");\n// });\n\n// pm.test(\"4th product Long Nose Pliers Not in stock\", function(){\n// const body = pm.response.json();\n//     pm.expect(body.data[3].in_stock).to.eql(false);\n// });\n\n// pm.test(\"data list has 9 items\",function(){\n// const body = pm.response.json();\n//     pm.expect(body.data.length).to.eql(9);\n// });\n//Optimized \n\nconst body = pm.response.json();\n\npm.test(\"Status is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Response time is under 2000 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\npm.test(\"Pagination values are correct\", function () {\n    pm.expect(body.current_page).to.eql(1);\n    pm.expect(body.per_page).to.eql(9);\n    pm.expect(body.last_page).to.eql(6);\n    pm.expect(body.total).to.eql(50);\n});\n\npm.test(\"Data list has 9 items\", function () {\n    pm.expect(body.data).to.have.lengthOf(9);\n});\n\npm.test(\"First product is Combination Pliers\", function () {\n    pm.expect(body.data[0].name).to.eql(\"Combination Pliers\");\n});\n\npm.test(\"Third product has correct price and brand\", function () {\n    pm.expect(body.data[2].price).to.eql(48.41);\n    pm.expect(body.data[2].brand.name).to.eql(\"MightyCraft Hardware\");\n});\n\npm.test(\"Fourth product is not in stock\", function () {\n    pm.expect(body.data[3].in_stock).to.eql(false);\n});\n\npm.test(\"Every product has name, price and brand\", function () {\n    body.data.forEach(function (product) {\n        pm.expect(product.name).to.be.a(\"string\");\n        pm.expect(product.price).to.be.a(\"number\");\n        pm.expect(product.brand.name).to.be.a(\"string\");\n    });\n});\n\n"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "https://api.practicesoftwaretesting.com/products",
-          "protocol": "https",
-          "host": [
-            "api",
-            "practicesoftwaretesting",
-            "com"
-          ],
-          "path": [
-            "products"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Login",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Login status is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "const body = pm.response.json();",
-              "",
-              "pm.test(\"Token is returned\", function () {",
-              "    pm.expect(body.access_token).to.be.a(\"string\").and.not.empty;",
-              "});",
-              "",
-              "if (pm.response.code === 200) {",
-              "    pm.environment.set(\"token\", body.access_token);",
-              "}"
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        },
-        {
-          "listen": "prerequest",
-          "script": {
-            "exec": [
-              "pm.variables.set(\"newEmail\", `user_${Date.now()}@example.com`);"
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"email\": \"{{registeredEmail}}\",\n  \"password\": \"Qa!Lakshmi#Toolshop7391xZ\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "https://api.practicesoftwaretesting.com/users/login",
-          "protocol": "https",
-          "host": [
-            "api",
-            "practicesoftwaretesting",
-            "com"
-          ],
-          "path": [
-            "users",
-            "login"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get my profile",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "const body = pm.response.json();",
-              "",
-              "pm.test(\"Status is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test(\"Email matches the registered user\", function () {",
-              "    pm.expect(body.email).to.eql(pm.environment.get(\"registeredEmail\"));",
-              "});",
-              "",
-              "pm.test(\"Name is Test User\", function () {",
-              "    pm.expect(body.first_name).to.eql(\"Test\");",
-              "    pm.expect(body.last_name).to.eql(\"User\");",
-              "});",
-              "",
-              "pm.test(\"Address has city and country\", function () {",
-              "    pm.expect(body.address.city).to.be.a(\"string\");",
-              "    pm.expect(body.address.country).to.be.a(\"string\");",
-              "});"
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        },
-        {
-          "listen": "prerequest",
-          "script": {
-            "packages": {},
-            "type": "text/javascript"
-          }
-        }
-      ],
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
+          "name": "Check Products Stocks",
+          "event": [
             {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "const inStockProducts = response.data.filter(",
+                  "    product => product.in_stock === true",
+                  ");",
+                  "",
+                  "console.log(\"In-stock products:\", inStockProducts);",
+                  "",
+                  "console.log(",
+                  "    \"In-stock product names:\",",
+                  "    inStockProducts.map(product => product.name)",
+                  ");",
+                  "",
+                  "console.log(\"In-stock count:\", inStockProducts.length);",
+                  "",
+                  "const outOfStockProducts = response.data.filter(",
+                  "    product => product.in_stock === false",
+                  ");",
+                  "",
+                  "console.log(",
+                  "    \"Out-of-stock products:\",",
+                  "    outOfStockProducts.map(product => product.name)",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          ]
-        },
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/users/me",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "users",
-            "me"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get my profile - fake token",
-      "event": [
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "01M952EGZ9HRHC1D1BJ6CVHJV1",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "in_stock",
+                  "value": "true",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "4",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Fake token is rejected with 401\", function () {",
-              "    pm.response.to.have.status(401);",
-              "});",
-              "",
-              "pm.test(\"Response has an error message\", function () {",
-              "    const body = pm.response.json();",
-              "    pm.expect(body.message).to.eql(\"Unauthorized\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
+          "name": "Get All Products",
+          "event": [
             {
-              "key": "token",
-              "value": "{{token}}",
-              "type": "string"
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"Status is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is under 2000 ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Pagination values are correct\", function () {",
+                  "    pm.expect(body.current_page).to.eql(1);",
+                  "    pm.expect(body.per_page).to.eql(9);",
+                  "    pm.expect(body.last_page).to.eql(6);",
+                  "    pm.expect(body.total).to.eql(50);",
+                  "});",
+                  "",
+                  "pm.test(\"Data list has 9 items\", function () {",
+                  "    pm.expect(body.data).to.have.lengthOf(9);",
+                  "});",
+                  "",
+                  "pm.test(\"First product is Combination Pliers\", function () {",
+                  "    pm.expect(body.data[0].name).to.eql(\"Combination Pliers\");",
+                  "});",
+                  "",
+                  "pm.test(\"Third product has correct price and brand\", function () {",
+                  "    pm.expect(body.data[2].price).to.eql(48.41);",
+                  "    pm.expect(body.data[2].brand.name).to.eql(\"MightyCraft Hardware\");",
+                  "});",
+                  "",
+                  "pm.test(\"Fourth product is not in stock\", function () {",
+                  "    pm.expect(body.data[3].in_stock).to.eql(false);",
+                  "});",
+                  "",
+                  "pm.test(\"Every product has name, price and brand\", function () {",
+                  "    body.data.forEach(function (product) {",
+                  "        pm.expect(product.name).to.be.a(\"string\");",
+                  "        pm.expect(product.price).to.be.a(\"number\");",
+                  "        pm.expect(product.brand.name).to.be.a(\"string\");",
+                  "    });",
+                  "});",
+                  "",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          ]
-        },
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "https://api.practicesoftwaretesting.com/users/me",
-          "protocol": "https",
-          "host": [
-            "api",
-            "practicesoftwaretesting",
-            "com"
           ],
-          "path": [
-            "users",
-            "me"
-          ]
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Register user",
-      "event": [
+      "name": "Authentication",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.environment.set(\"newEmail\", `user_${Date.now()}@example.com`);",
-              "const body = pm.response.json();",
-              "",
-              "pm.test(\"User created with 201\", function () {",
-              "    pm.response.to.have.status(201);",
-              "});",
-              "",
-              "pm.test(\"Response has an id\", function () {",
-              "    pm.expect(body.id).to.be.a(\"string\").and.not.empty;",
-              "});",
-              "",
-              "pm.test(\"Email in response looks correct\", function () {",
-              "    pm.expect(body.email).to.be.a(\"string\");",
-              "    pm.expect(body.email).to.include(\"@example.com\");",
-              "});",
-              "",
-              "if (pm.response.code === 201) {",
-              "    pm.environment.set(\"registeredEmail\", body.email);",
-              "}"
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        },
-        {
-          "listen": "prerequest",
-          "script": {
-            "exec": [
-              "pm.variables.set(\"newEmail\", `user_${Date.now()}@example.com`);"
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\",\n  \"dob\": \"1990-01-01\",\n  \"phone\": \"0987654321\",\n  \"email\": \"{{newEmail}}\",\n  \"password\": \"Qa!Lakshmi#Toolshop7391xZ\",\n  \"address\": {\n    \"street\": \"Test street 1\",\n    \"city\": \"Chennai\",\n    \"state\": \"TN\",\n    \"country\": \"IN\",\n    \"postal_code\": \"600001\"\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "name": "Register user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.environment.set(\"newEmail\", `user_${Date.now()}@example.com`);",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"User created with 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has an id\", function () {",
+                  "    pm.expect(body.id).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Email in response looks correct\", function () {",
+                  "    pm.expect(body.email).to.be.a(\"string\");",
+                  "    pm.expect(body.email).to.include(\"@example.com\");",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    pm.environment.set(\"registeredEmail\", body.email);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.variables.set(\"newEmail\", `user_${Date.now()}@example.com`);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "https://api.practicesoftwaretesting.com/users/register",
-          "protocol": "https",
-          "host": [
-            "api",
-            "practicesoftwaretesting",
-            "com"
           ],
-          "path": [
-            "users",
-            "register"
-          ]
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\",\n  \"dob\": \"1990-01-01\",\n  \"phone\": \"0987654321\",\n  \"email\": \"{{newEmail}}\",\n  \"password\": \"Qa!Lakshmi#Toolshop7391xZ\",\n  \"address\": {\n    \"street\": \"Test street 1\",\n    \"city\": \"Chennai\",\n    \"state\": \"TN\",\n    \"country\": \"IN\",\n    \"postal_code\": \"600001\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/users/register",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Login status is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"Token is returned\", function () {",
+                  "    pm.expect(body.access_token).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.environment.set(\"token\", body.access_token);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.variables.set(\"newEmail\", `user_${Date.now()}@example.com`);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{registeredEmail}}\",\n  \"password\": \"Qa!Lakshmi#Toolshop7391xZ\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/users/login",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get my profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"Status is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Email matches the registered user\", function () {",
+                  "    pm.expect(body.email).to.eql(pm.environment.get(\"registeredEmail\"));",
+                  "});",
+                  "",
+                  "pm.test(\"Name is Test User\", function () {",
+                  "    pm.expect(body.first_name).to.eql(\"Test\");",
+                  "    pm.expect(body.last_name).to.eql(\"User\");",
+                  "});",
+                  "",
+                  "pm.test(\"Address has city and country\", function () {",
+                  "    pm.expect(body.address.city).to.be.a(\"string\");",
+                  "    pm.expect(body.address.country).to.be.a(\"string\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "packages": {},
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get my profile - fake token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Fake token is rejected with 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has an error message\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.message).to.eql(\"Unauthorized\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/users/me",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     }
   ]
 }
