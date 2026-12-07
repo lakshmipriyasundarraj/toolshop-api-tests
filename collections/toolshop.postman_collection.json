@@ -410,6 +410,51 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const products = pm.response.json().data;",
+                  "",
+                  "const pliersProducts = products.filter(p => p.category.name === \"Pliers\");",
+                  "",
+                  "const otherProducts = products.filter(p => p.category.name !== \"Pliers\");",
+                  "",
+                  "console.log(\"Pliers Products:\", pliersProducts);",
+                  "console.log(\"Other Category Products:\", otherProducts);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }
